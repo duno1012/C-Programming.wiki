@@ -1,86 +1,59 @@
-🔹 1. 산술 연산자 (Arithmetic Operators)
+using System;
 
-숫자형 데이터(int, float, double 등)에서 기본적인 수학 연산을 수행합니다.<html>
-<body>
-<!--StartFragment--><html><head></head><body>
-연산자 | 설명 | 예시
--- | -- | --
-+ | 덧셈 | 3 + 2 = 5
-- | 뺄셈 | 5 - 2 = 3
-* | 곱셈 | 3 * 2 = 6
-/ | 나눗셈(몫) | 5 / 2 = 2
-% | 나머지 | 5 % 2 = 1
-++ | 1 증가 | x++ (후위), ++x (전위)
--- | 1 감소 | x--, --x
+class Program
+{
+    static void Main()
+    {
+        // 🔹 1. 산술 연산자 (Arithmetic Operators)
+        int a = 5, b = 2;
+        Console.WriteLine(a + b);   // 덧셈 → 7
+        Console.WriteLine(a - b);   // 뺄셈 → 3
+        Console.WriteLine(a * b);   // 곱셈 → 10
+        Console.WriteLine(a / b);   // 나눗셈(몫) → 2
+        Console.WriteLine(a % b);   // 나머지 → 1
 
-</body></html><!--EndFragment-->
-</body>
-</html>
-🔹 2. 비교 연산자 (Comparison Operators)
+        int x = 3;
+        Console.WriteLine(x++);     // 후위 증가 → 3 (출력 후 4로 증가)
+        Console.WriteLine(++x);     // 전위 증가 → 5
+        Console.WriteLine(x--);     // 후위 감소 → 5 (출력 후 4로 감소)
+        Console.WriteLine(--x);     // 전위 감소 → 3
 
-결과가 true/false (bool)로 나옵니다.
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
-연산자 | 설명 | 예시
--- | -- | --
-== | 같다 | 5 == 5 → true
-!= | 같지 않다 | 5 != 3 → true
-> | 크다 | 5 > 3 → true
-< | 작다 | 2 < 5 → true
->= | 크거나 같다 | 5 >= 5 → true
-<= | 작거나 같다 | 3 <= 5 → true
 
-</body></html><!--EndFragment-->
-</body>
-</html>
-🔹 3. 논리 연산자 (Logical Operators)
+        // 🔹 2. 비교 연산자 (Comparison Operators)
+        Console.WriteLine(a == b);  // 같다 → false
+        Console.WriteLine(a != b);  // 같지 않다 → true
+        Console.WriteLine(a > b);   // 크다 → true
+        Console.WriteLine(a < b);   // 작다 → false
+        Console.WriteLine(a >= 5);  // 크거나 같다 → true
+        Console.WriteLine(b <= 2);  // 작거나 같다 → true
 
-조건식 결합 및 제어.
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
-연산자 | 설명 | 예시
--- | -- | --
-&& | AND (둘 다 참일 때만 true) | (x > 0 && y > 0)
-\|\| | OR (하나라도 참이면 true) | (x > 0 \|\| y > 0)
-! | NOT (반전) | !(x > 0)
 
-</body></html><!--EndFragment-->
-</body>
-</html>
-🔹 4. 대입 연산자 (Assignment Operators)
-값을 변수에 할당할 때 사용.
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
-연산자 | 설명 | 예시
--- | -- | --
-= | 대입 | x = 5
-+= | 더해서 대입 | x += 3 (x = x + 3)
--= | 빼서 대입 | x -= 2
-*= | 곱해서 대입 | x *= 4
-/= | 나눠서 대입 | x /= 2
-%= | 나머지를 대입 | x %= 3
+        // 🔹 3. 논리 연산자 (Logical Operators)
+        bool cond1 = (a > 0);
+        bool cond2 = (b < 0);
+        Console.WriteLine(cond1 && cond2); // AND → false
+        Console.WriteLine(cond1 || cond2); // OR  → true
+        Console.WriteLine(!cond1);         // NOT → false
 
-</body></html><!--EndFragment-->
-</body>
-</html>
-🔹 5. 비트 연산자 (Bitwise Operators)
 
-정수형에서 비트 단위로 연산.
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
-연산자 | 설명 | 예시 (2진수)
--- | -- | --
-& | AND | 6 & 3 → 2 (110 & 011 = 010)
-\| | OR | 6 \| 3 → 7 (110 \| 011 = 111)
-^ | XOR | 6 ^ 3 → 5 (110 ^ 011 = 101)
-~ | NOT | ~6 → -7
-<< | 왼쪽 시프트 | 3 << 1 → 6
->> | 오른쪽 시프트 | 6 >> 1 → 3
+        // 🔹 4. 대입 연산자 (Assignment Operators)
+        int num = 10;
+        num += 5;   // num = num + 5 → 15
+        num -= 3;   // num = num - 3 → 12
+        num *= 2;   // num = num * 2 → 24
+        num /= 4;   // num = num / 4 → 6
+        num %= 5;   // num = num % 5 → 1
+        Console.WriteLine(num);
 
-</body></html><!--EndFragment-->
-</body>
-</html>
+
+        // 🔹 5. 비트 연산자 (Bitwise Operators)
+        int c = 6;  // 110 (2진수)
+        int d = 3;  // 011 (2진수)
+        Console.WriteLine(c & d);   // AND → 2 (010)
+        Console.WriteLine(c | d);   // OR  → 7 (111)
+        Console.WriteLine(c ^ d);   // XOR → 5 (101)
+        Console.WriteLine(~c);      // NOT → -7
+        Console.WriteLine(d << 1);  // 왼쪽 시프트 → 6 (110)
+        Console.WriteLine(c >> 1);  // 오른쪽 시프트 → 3 (011)
+    }
+}
